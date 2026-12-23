@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+shop.db
+*.db
+results/eval_dbs/
+
+CODEMAP.md
+ques.md
+assignment.pdf

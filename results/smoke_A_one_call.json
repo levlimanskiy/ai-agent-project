@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-931",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_2stq39qm",
+            "function": {
+              "arguments": "{\"email\":\"boris.kovalev@example.com\"}",
+              "name": "identify_customer"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ],
+        "reasoning": "The user wants to see their orders. According to the system prompt, I need to first identify the customer by email, then show their orders. Let me start by identifying the customer."
+      }
+    }
+  ],
+  "created": 1797837226,
+  "model": "qwen3.8:27b",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "fp_ollama",
+  "usage": {
+    "completion_tokens": 73,
+    "prompt_tokens": 371,
+    "total_tokens": 444,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  }
+}

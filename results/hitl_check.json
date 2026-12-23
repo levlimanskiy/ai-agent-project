@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-23T11:09:16+00:00",
+  "passed": 20,
+  "total": 20,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "identify_customer binds Boris Kovalev",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A-102 is eligible -> pending prepared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirm -> refund WRITTEN (ok)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DB: refund row exists for A-102",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DB: A-102 status now 'refunded'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A-102 is eligible -> pending prepared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deny -> NOT written (cancelled)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DB: NO refund row for A-102",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DB: A-102 still 'paid'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A-105 is eligible -> pending prepared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirm -> certificate WRITTEN (ok)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DB: certificate row exists for A-105",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A-105 is eligible -> pending prepared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deny -> NOT written (cancelled)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DB: NO certificate row for A-105",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "identify_customer binds Petr (A-111 owner)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A-111 is NOT pending (eligibility denied in code)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tool result is a denial (ok False)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirm cannot override: nothing written",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DB: A-111 still 'paid'",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
