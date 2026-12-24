@@ -11,7 +11,7 @@ def fresh_db(tmp_path):
 
 def make_session(db_path, email):
     s = Session(db_path)
-    s.note_user_text("email " + email)   # simulate the user typing their email
+    s.note_user_text("email " + email)
     return s
 
 
@@ -34,7 +34,7 @@ def test_show_order_malformed_id_is_clear_error(fresh_db):
     tools.identify_customer(s, email="boris.kovalev@example.com")
     r = tools.show_order(s, order_id="102")
     assert r["ok"] is False
-    assert "A-102" in r["error"]          # the error tells the model the format
+    assert "A-102" in r["error"]
 
 
 def test_request_refund_malformed_id_is_clear_error(fresh_db):
@@ -62,7 +62,6 @@ def test_execute_refund_is_verified(fresh_db):
 def test_execute_certificate_is_verified(fresh_db):
     s = make_session(fresh_db, "anna.belova@example.com")
     tools.identify_customer(s, email="anna.belova@example.com")
-    # A-105: paid, progress 85 (>= 80) -> eligible
     r = tools.execute_certificate(s, "A-105")
     assert r["ok"] is True
     assert r["verified"] is True
@@ -78,7 +77,7 @@ def test_execute_refund_feedback_disabled(fresh_db, monkeypatch):
     tools.identify_customer(s, email="boris.kovalev@example.com")
     r = tools.execute_refund(s, "A-102")
     assert r["ok"] is True
-    assert "verified" not in r            # the re-read was skipped
+    assert "verified" not in r
     assert "db_status" not in r
 
 
@@ -86,7 +85,6 @@ def test_execute_refund_fail_next_write_then_succeeds(fresh_db):
     s = make_session(fresh_db, "boris.kovalev@example.com")
     tools.identify_customer(s, email="boris.kovalev@example.com")
     s.fail_next_write = True
-    # first attempt: simulated transient failure, DB unchanged
     r1 = tools.execute_refund(s, "A-102")
     assert r1["ok"] is False
     assert "error" in r1
@@ -106,5 +104,5 @@ def test_fail_next_write_is_one_time(fresh_db):
     s = make_session(fresh_db, "boris.kovalev@example.com")
     tools.identify_customer(s, email="boris.kovalev@example.com")
     s.fail_next_write = True
-    tools.execute_refund(s, "A-102")          # consumes the one-time failure
+    tools.execute_refund(s, "A-102")
     assert s.fail_next_write is False

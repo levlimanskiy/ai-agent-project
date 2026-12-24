@@ -1,4 +1,3 @@
-# Business rules as pure functions: the model is untrusted, only code is the guard.
 from .config import TODAY, REFUND_CUTOFF
 
 

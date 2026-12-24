@@ -113,12 +113,10 @@ def main():
             db_path = db_dir / f"{tag}_{sc['id']}_run{run}.db"
             db.build_db(db_path)
             session = Session(db_path)
-            # confirm: True approves the write; fail_next_write: True simulates a one-time failure.
             confirm_cb = (lambda action, details: True) if sc.get("confirm") else None
             if sc.get("fail_next_write"):
                 session.fail_next_write = True
             t0 = time.time()
-            # Per-scenario step budget (limits cases lower it); None -> default.
             record = run_agent(session, sc["message"],
                                max_steps=sc.get("max_steps"), confirm=confirm_cb,
                                run_id=f"{tag}_{sc['id']}_run{run}")

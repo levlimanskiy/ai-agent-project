@@ -43,7 +43,6 @@ def _fresh(tag):
 
 
 def _bind(session, email):
-    # Simulate the user typing the email, then bind via the real tool.
     session.user_emails.add(email.lower())
     return tools.identify_customer(session, email=email)
 

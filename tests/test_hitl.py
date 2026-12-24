@@ -64,13 +64,12 @@ def test_refund_no_confirm_callback_means_deny(fresh_db):
     s = make_session(fresh_db, "boris.kovalev@example.com")
     tools.identify_customer(s, email="boris.kovalev@example.com")
     pending = tools.request_refund(s, order_id="A-102")
-    final = hitl.resolve_pending(s, pending, confirm=None)   # no human -> not done
+    final = hitl.resolve_pending(s, pending, confirm=None)
     assert final["cancelled"] is True
     assert _order_status(fresh_db, "A-102") == "paid"
 
 
 def test_certificate_written_on_confirm(fresh_db):
-    # A-105 (anna, customer 3): paid, progress 85, no certificate on file
     s = make_session(fresh_db, "anna.belova@example.com")
     tools.identify_customer(s, email="anna.belova@example.com")
     pending = tools.issue_certificate(s, order_id="A-105")
@@ -83,5 +82,5 @@ def test_certificate_written_on_confirm(fresh_db):
 def test_non_pending_passthrough(fresh_db):
     s = make_session(fresh_db, "boris.kovalev@example.com")
     tools.identify_customer(s, email="boris.kovalev@example.com")
-    r = tools.show_order(s, order_id="A-102")   # not pending
+    r = tools.show_order(s, order_id="A-102")
     assert hitl.resolve_pending(s, r, confirm=lambda a, d: True) is r

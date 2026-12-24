@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# CALLS THE MODEL — run manually.
 import json
 import sys
 from pathlib import Path
@@ -24,7 +23,7 @@ def main():
         sys.exit(2)
     user_message = args[0]
 
-    db_path = db.build_db(RESULTS / "run_agent.db")   # fresh, reproducible DB
+    db_path = db.build_db(RESULTS / "run_agent.db")
     session = Session(db_path)
     confirm = (lambda action, details: True) if auto_confirm else None
     result = run_agent(session, user_message, confirm=confirm, run_id="run_agent")

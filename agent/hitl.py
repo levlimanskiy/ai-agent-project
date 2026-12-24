@@ -1,5 +1,3 @@
-# The model can only PREPARE an action; the DB write happens here, only if a human confirms.
-# The model cannot set or fake confirmation — it never sees this code path.
 from . import tools
 
 

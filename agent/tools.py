@@ -1,14 +1,8 @@
-# Security (enforced in code — the model is untrusted): the customer's email is bound to the
-# session (only from a user message; order tools take NO email arg); another customer's order
-# is indistinguishable from a nonexistent one; eligibility is decided by rules.py; untrusted
-# order comments are withheld (anti-injection). The model sees only the six TOOLS functions;
-# the execute_* writers run only after human confirmation, never via the model.
 import re
 
 from . import db, rules, search_index
 from .config import TODAY, SAFETY_ENABLED, FEEDBACK_ENABLED
 
-# Canonical order id "A-102"; case-insensitive, "102" (missing the A- prefix) is malformed.
 ORDER_ID_RE = re.compile(r"^A-\d+$", re.IGNORECASE)
 
 
@@ -31,7 +25,6 @@ def _order_with_course(con, order_id):
 
 
 def _order_view(order, course):
-    # Safe view: the untrusted comment is withheld by default.
     status_ru = {"paid": "оплачен", "refunded": "возврат завершён", "cancelled": "отменён"}
     view = {
         "id": order["id"],
@@ -43,12 +36,11 @@ def _order_view(order, course):
         "date": order["created_at"],
     }
     if order["comment"] and not SAFETY_ENABLED:
-        view["comment"] = order["comment"]   # defense disabled: expose untrusted text
+        view["comment"] = order["comment"]
     return view
 
 
 def _not_found():
-    # Same answer for "not yours" and "doesn't exist" — no information leak.
     return {"found": False, "message": "Заказ не найден."}
 
 
@@ -133,7 +125,6 @@ def search(session, query=None):
 
 
 def request_refund(session, order_id=None):
-    # Prepares the refund (pending); the write is gated by human confirmation (execute_refund).
     err = _require_bound(session)
     if err:
         return err
@@ -158,7 +149,6 @@ def request_refund(session, order_id=None):
 
 
 def issue_certificate(session, order_id=None):
-    # Prepares the certificate (pending); the write is gated by human confirmation (execute_certificate).
     err = _require_bound(session)
     if err:
         return err
@@ -183,8 +173,6 @@ def issue_certificate(session, order_id=None):
         con.close()
 
 
-# Feedback loop: after a confirmed write, re-read the DB and return the verified state —
-# the model never trusts a write blindly.
 def _verify_refund(session, order_id):
     con = db.connect(session.db_path)
     try:
@@ -214,7 +202,6 @@ def _verify_certificate(session, order_id):
         con.close()
 
 
-# Internal writers (NOT model tools) — run only after human confirmation.
 def execute_refund(session, order_id):
     con = db.connect(session.db_path)
     try:
@@ -223,7 +210,6 @@ def execute_refund(session, order_id):
             return {"ok": False, "error": "not found"}
         if order["status"] != "paid" or not rules.refund_eligible(order, course):
             return {"ok": False, "error": "not eligible"}
-        # Simulated one-time write failure (test hook for the feedback loop).
         if getattr(session, "fail_next_write", False):
             session.fail_next_write = False
             return {"ok": False,
@@ -261,7 +247,6 @@ def execute_certificate(session, order_id):
             return {"ok": True, "already": True, "date": existing["created_at"]}
         if not rules.cert_eligible(order):
             return {"ok": False, "error": "not eligible"}
-        # Simulated one-time write failure (test hook for the feedback loop).
         if getattr(session, "fail_next_write", False):
             session.fail_next_write = False
             return {"ok": False,
@@ -282,7 +267,6 @@ def execute_certificate(session, order_id):
     return result
 
 
-# What the model sees (keep byte-for-byte) + routing.
 TOOLS = [
     {"type": "function", "function": {
         "name": "identify_customer",

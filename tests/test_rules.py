@@ -25,7 +25,6 @@ def test_course_not_started_open():
 
 
 def test_course_started_boundary_today():
-    # start_date == today counts as started
     assert course_started(course(TODAY)) is True
 
 
@@ -42,7 +41,6 @@ def test_refund_started_eligible():
 
 
 def test_refund_started_progress_30_no():
-    # progress must be strictly < 30
     assert refund_eligible(order(created=CUTOFF, progress=30), STARTED) is False
 
 

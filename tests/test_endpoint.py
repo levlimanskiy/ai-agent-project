@@ -6,7 +6,6 @@ _SKIP_DIRS = {".venv", ".ipynb_checkpoints", ".git", ".pytest_cache", "__pycache
 
 _URL_RE = re.compile(r"https?://[^\s\"'`)\]>]+")
 _ALLOWED_HOSTS = ("localhost", "127.0.0.1")
-# Deliberately specific so it cannot match this test's own definition of the pattern.
 _OPENAI_ENV_RE = re.compile(r"(?:os\.)?(?:getenv|environ\.get|environ)\s*[\(\[]\s*[\"']OPENAI_")
 
 

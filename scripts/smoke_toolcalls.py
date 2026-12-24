@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# CALLS THE MODEL — run manually.
 import json
 import sys
 from pathlib import Path
@@ -10,7 +9,6 @@ sys.path.insert(0, str(ROOT))
 from agent.config import RESULTS, LLM_MODEL, LLM_BASE_URL
 from agent.llm import make_client, chat
 
-# Mock tools with canned returns — this only verifies the model's tool-calling mechanics.
 TOOLS = [
     {
         "type": "function",

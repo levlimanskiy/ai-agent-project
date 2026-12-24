@@ -6,7 +6,6 @@ import agent.search_index as si
 def test_chunk_splits_markdown_sections():
     passages = si._chunk(si._RULES, "rule")
     titles = [p["title"] for p in passages]
-    # rules.md has these '## ' sections (derived from the file, not our code).
     assert "Возврат" in titles
     assert "Сертификат" in titles
     assert "Кто спрашивает" in titles
@@ -54,5 +53,4 @@ def test_cosine_handles_dict_and_list_vectors():
     assert si._cosine([1.0, 2.0], [1.0, 2.0]) == pytest.approx(1.0)
     assert si._cosine({"a": 1.0}, {"b": 1.0}) == 0.0
     assert si._cosine([1.0, 0.0], [0.0, 1.0]) == 0.0
-    # A positional dict (integer keys) aligns with a list vector.
     assert si._cosine({0: 1.0, 1: 2.0}, [1.0, 2.0]) == pytest.approx(1.0)

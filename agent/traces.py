@@ -5,7 +5,6 @@ from .config import RESULTS
 
 
 def _now():
-    # wall-clock is fine for a log timestamp (it is not a business rule)
     return datetime.now(timezone.utc).isoformat()
 
 

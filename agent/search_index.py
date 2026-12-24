@@ -7,7 +7,7 @@ from .config import ROOT
 _RULES = (ROOT / "shop" / "rules.md").read_text(encoding="utf-8")
 _COURSES = (ROOT / "shop" / "courses.md").read_text(encoding="utf-8")
 
-_N = 3  # character n-gram size
+_N = 3
 
 
 def _ngrams(text):
@@ -38,7 +38,7 @@ def _chunk(text, kind):
             title = line[3:].strip()
             lines = []
         elif line.startswith("# "):
-            continue  # top-level doc title, not a passage
+            continue
         elif title is not None:
             lines.append(line)
     flush()
